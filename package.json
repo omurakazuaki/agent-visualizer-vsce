@@ -1,0 +1,60 @@
+{
+  "name": "agent-visualizer",
+  "displayName": "Agent Visualizer",
+  "description": "Visualize AI coding agent operations as retro 2D pixel art in VS Code",
+  "version": "0.1.0",
+  "publisher": "omurakazuaki",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omurakazuaki/agent-visualizer-vsce"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentVisualizer.open",
+        "title": "Agent Visualizer: Open"
+      },
+      {
+        "command": "agentVisualizer.setupHooks",
+        "title": "Agent Visualizer: Setup Claude Code Hooks"
+      }
+    ],
+    "configuration": {
+      "title": "Agent Visualizer",
+      "properties": {
+        "agentVisualizer.websocketPort": {
+          "type": "number",
+          "default": 19836,
+          "description": "WebSocket server port for receiving agent events"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "npx @vscode/vsce package --no-dependencies -o agent-visualizer.vsix",
+    "install:local": "npm run package && node scripts/install-local.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.10",
+    "esbuild": "^0.20.0",
+    "phaser": "^3.80.0",
+    "typescript": "^5.3.0"
+  }
+}
