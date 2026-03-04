@@ -39,7 +39,8 @@
   "scripts": {
     "build": "node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
-    "package": "vsce package"
+    "package": "npx @vscode/vsce package --no-dependencies -o agent-visualizer.vsix",
+    "install:local": "npm run package && node scripts/install-local.js"
   },
   "dependencies": {
     "ws": "^8.16.0"

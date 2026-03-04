@@ -1,0 +1,54 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/omura/.vscode-server/extensions/omurakazuaki.agent-visualizer-0.1.0/scripts/relay.js\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/omura/.vscode-server/extensions/omurakazuaki.agent-visualizer-0.1.0/scripts/relay.js\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/omura/.vscode-server/extensions/omurakazuaki.agent-visualizer-0.1.0/scripts/relay.js\""
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/omura/.vscode-server/extensions/omurakazuaki.agent-visualizer-0.1.0/scripts/relay.js\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/omura/.vscode-server/extensions/omurakazuaki.agent-visualizer-0.1.0/scripts/relay.js\""
+          }
+        ]
+      }
+    ]
+  }
+}
