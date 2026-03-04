@@ -8,15 +8,15 @@ import { SuccessEffect } from '../effects/SuccessEffect';
 import { FailureEffect } from '../effects/FailureEffect';
 import { DataTransmitEffect } from '../effects/DataTransmitEffect';
 
-// Layout positions (320x240 logical resolution)
+// Layout positions (640x480 logical resolution)
 const LAYOUT = {
-  agent: { x: 160, y: 130 },
-  missionBoard: { x: 160, y: 16 },
-  sourceCode: { x: 60, y: 80 },
-  toolTerminal: { x: 260, y: 70 },
-  toolRead: { x: 260, y: 120 },
-  toolWrite: { x: 260, y: 170 },
-  mcp: { x: 60, y: 190 },
+  agent: { x: 320, y: 260 },
+  missionBoard: { x: 320, y: 32 },
+  sourceCode: { x: 120, y: 160 },
+  toolTerminal: { x: 520, y: 140 },
+  toolRead: { x: 520, y: 240 },
+  toolWrite: { x: 520, y: 340 },
+  mcp: { x: 120, y: 380 },
 } as const;
 
 interface TargetInfo {
@@ -65,16 +65,16 @@ export class MainScene extends Phaser.Scene {
     this.dataTransmitEffect = new DataTransmitEffect(this);
 
     // Status text
-    this.add.text(4, 230, 'Agent Visualizer', {
-      fontSize: '6px',
+    this.add.text(8, 460, 'Agent Visualizer', {
+      fontSize: '12px',
       fontFamily: 'monospace',
       color: '#3a4a5a',
     });
   }
 
   private drawFloor(): void {
-    for (let x = 0; x < 320; x += 16) {
-      for (let y = 0; y < 240; y += 16) {
+    for (let x = 0; x < 640; x += 16) {
+      for (let y = 0; y < 480; y += 16) {
         this.add.sprite(x + 8, y + 8, 'floor_tile').setScale(1);
       }
     }
@@ -238,8 +238,8 @@ export class MainScene extends Phaser.Scene {
     if (!this.sourceCodeSprites.has(key)) {
       // Position source code sprites in a column on the left
       const index = this.sourceCodeSprites.size;
-      const y = LAYOUT.sourceCode.y + (index % 4) * 32;
-      const x = LAYOUT.sourceCode.x + Math.floor(index / 4) * 40;
+      const y = LAYOUT.sourceCode.y + (index % 4) * 64;
+      const x = LAYOUT.sourceCode.x + Math.floor(index / 4) * 80;
 
       const sprite = new SourceCodeSprite(this, x, y, filePath);
       this.sourceCodeSprites.set(key, sprite);

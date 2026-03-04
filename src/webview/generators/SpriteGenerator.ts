@@ -92,93 +92,81 @@ export class SpriteGenerator {
   ): void {
     const g = this.scene.add.graphics();
 
-    // Base body (all poses share this foundation)
-    //   Head: rows 2-6, cols 5-10
-    //   Body: rows 7-11, cols 4-11
-    //   Legs: rows 12-14, cols 5-6 and 9-10
-
-    // Head outline
-    for (let x = 5; x <= 10; x++) this.px(g, x, 2, outline);
-    for (let x = 5; x <= 10; x++) this.px(g, x, 7, outline);
-    for (let y = 2; y <= 7; y++) { this.px(g, 5, y, outline); this.px(g, 10, y, outline); }
-
-    // Head fill
-    for (let y = 3; y <= 6; y++) {
-      for (let x = 6; x <= 9; x++) {
-        this.px(g, x, y, accent);
-      }
+    // Wide square body: x=3-12 (10px wide), y=1-9 (9px tall)
+    // Top and bottom outline
+    for (let x = 3; x <= 12; x++) {
+      this.px(g, x, 1, outline);
+      this.px(g, x, 9, outline);
     }
-
-    // Eyes
-    this.px(g, 7, 4, eye);
-    this.px(g, 9, 4, eye);
-
-    // Mouth (small smile)
-    this.px(g, 7, 6, eye);
-    this.px(g, 8, 6, eye);
-
-    // Body
-    for (let y = 8; y <= 11; y++) {
-      for (let x = 5; x <= 10; x++) {
+    // Left and right outline
+    for (let y = 1; y <= 9; y++) {
+      this.px(g, 3, y, outline);
+      this.px(g, 12, y, outline);
+    }
+    // Body fill
+    for (let y = 2; y <= 8; y++) {
+      for (let x = 4; x <= 11; x++) {
         this.px(g, x, y, body);
       }
     }
 
-    // Body outline sides
-    for (let y = 8; y <= 11; y++) {
-      this.px(g, 4, y, outline);
-      this.px(g, 11, y, outline);
+    // Eyes (2x2 white with 1x1 pupil at bottom-right)
+    if (pose !== 'stun') {
+      // Left eye
+      this.px(g, 5, 3, accent); this.px(g, 6, 3, accent);
+      this.px(g, 5, 4, accent); this.px(g, 6, 4, eye);
+      // Right eye
+      this.px(g, 9, 3, accent); this.px(g, 10, 3, accent);
+      this.px(g, 9, 4, accent); this.px(g, 10, 4, eye);
     }
 
     switch (pose) {
       case 'idle':
-        // Standard legs
-        this.drawLegs(g, outline, body, 0);
+        this.drawLegs(g, outline, body);
         break;
 
       case 'walk1':
-        // Left leg forward
-        this.px(g, 5, 12, outline); this.px(g, 6, 12, body);
-        this.px(g, 4, 13, outline); this.px(g, 5, 13, body);
-        this.px(g, 9, 12, body); this.px(g, 10, 12, outline);
-        this.px(g, 10, 13, body); this.px(g, 11, 13, outline);
+        // Left leg up, right leg down
+        this.px(g, 4, 10, outline); this.px(g, 5, 10, body); this.px(g, 6, 10, outline);
+        this.px(g, 9, 10, outline); this.px(g, 10, 10, body); this.px(g, 11, 10, outline);
+        this.px(g, 9, 11, outline); this.px(g, 10, 11, body); this.px(g, 11, 11, outline);
         break;
 
       case 'walk2':
-        // Right leg forward
-        this.px(g, 5, 12, body); this.px(g, 6, 12, outline);
-        this.px(g, 6, 13, body); this.px(g, 7, 13, outline);
-        this.px(g, 9, 12, outline); this.px(g, 10, 12, body);
-        this.px(g, 11, 13, outline); this.px(g, 10, 13, body);
+        // Right leg up, left leg down
+        this.px(g, 4, 10, outline); this.px(g, 5, 10, body); this.px(g, 6, 10, outline);
+        this.px(g, 4, 11, outline); this.px(g, 5, 11, body); this.px(g, 6, 11, outline);
+        this.px(g, 9, 10, outline); this.px(g, 10, 10, body); this.px(g, 11, 10, outline);
         break;
 
       case 'action':
-        // Arms extended forward
-        this.drawLegs(g, outline, body, 0);
+        this.drawLegs(g, outline, body);
         // Right arm reaching out
-        this.px(g, 12, 8, body); this.px(g, 13, 8, body); this.px(g, 14, 8, accent);
-        this.px(g, 12, 9, body); this.px(g, 13, 9, body); this.px(g, 14, 9, accent);
+        this.px(g, 13, 4, body); this.px(g, 14, 4, body); this.px(g, 15, 4, accent);
+        this.px(g, 13, 5, body); this.px(g, 14, 5, body);
         break;
 
       case 'stun':
-        // X eyes, wobbly
-        this.px(g, 7, 4, 0xff4444); // Red X eye
-        this.px(g, 9, 4, 0xff4444);
-        this.drawLegs(g, outline, body, 0);
-        // Stars around head
-        this.px(g, 3, 1, 0xffff00);
-        this.px(g, 12, 1, 0xffff00);
-        this.px(g, 2, 4, 0xffff00);
+        // X eyes (red)
+        this.px(g, 5, 3, 0xff4444); this.px(g, 6, 4, 0xff4444);
+        this.px(g, 6, 3, 0xff4444); this.px(g, 5, 4, 0xff4444);
+        this.px(g, 9, 3, 0xff4444); this.px(g, 10, 4, 0xff4444);
+        this.px(g, 10, 3, 0xff4444); this.px(g, 9, 4, 0xff4444);
+        this.drawLegs(g, outline, body);
+        // Stars
+        this.px(g, 1, 0, 0xffff00);
+        this.px(g, 14, 0, 0xffff00);
+        this.px(g, 0, 4, 0xffff00);
         break;
 
       case 'celebrate':
-        // Arms up!
-        this.drawLegs(g, outline, body, 0);
-        this.px(g, 3, 7, body); this.px(g, 3, 6, body); this.px(g, 3, 5, accent);
-        this.px(g, 12, 7, body); this.px(g, 12, 6, body); this.px(g, 12, 5, accent);
+        this.drawLegs(g, outline, body);
+        // Arms raised
+        this.px(g, 2, 3, body); this.px(g, 1, 2, body); this.px(g, 0, 1, accent);
+        this.px(g, 13, 3, body); this.px(g, 14, 2, body); this.px(g, 15, 1, accent);
         // Sparkles
-        this.px(g, 2, 3, 0xffff00);
-        this.px(g, 13, 3, 0xffff00);
+        this.px(g, 0, 0, 0xffff00);
+        this.px(g, 15, 0, 0xffff00);
         break;
     }
 
@@ -190,14 +178,13 @@ export class SpriteGenerator {
     g: Phaser.GameObjects.Graphics,
     outline: number,
     body: number,
-    _offset: number,
   ): void {
     // Left leg
-    this.px(g, 5, 12, outline); this.px(g, 6, 12, body);
-    this.px(g, 5, 13, outline); this.px(g, 6, 13, body);
+    this.px(g, 4, 10, outline); this.px(g, 5, 10, body); this.px(g, 6, 10, outline);
+    this.px(g, 4, 11, outline); this.px(g, 5, 11, body); this.px(g, 6, 11, outline);
     // Right leg
-    this.px(g, 9, 12, body); this.px(g, 10, 12, outline);
-    this.px(g, 9, 13, body); this.px(g, 10, 13, outline);
+    this.px(g, 9, 10, outline); this.px(g, 10, 10, body); this.px(g, 11, 10, outline);
+    this.px(g, 9, 11, outline); this.px(g, 10, 11, body); this.px(g, 11, 11, outline);
   }
 
   private generateSourceCode(): void {
@@ -367,24 +354,24 @@ export class SpriteGenerator {
     const bg = 0x1a1a2e;
     const border = 0x4a9eff;
 
-    // Board background (wide)
+    // Board background (wide, 640px game width)
     g.fillStyle(bg);
-    g.fillRect(0, 0, 200, 24);
+    g.fillRect(0, 0, 600, 48);
 
     // Border
     g.fillStyle(border);
-    g.fillRect(0, 0, 200, 1);
-    g.fillRect(0, 23, 200, 1);
-    g.fillRect(0, 0, 1, 24);
-    g.fillRect(199, 0, 1, 24);
+    g.fillRect(0, 0, 600, 2);
+    g.fillRect(0, 46, 600, 2);
+    g.fillRect(0, 0, 2, 48);
+    g.fillRect(598, 0, 2, 48);
 
     // Corner accents
-    this.px(g, 2, 2, 0x4ade80);
-    this.px(g, 197, 2, 0x4ade80);
-    this.px(g, 2, 21, 0x4ade80);
-    this.px(g, 197, 21, 0x4ade80);
+    this.px(g, 4, 4, 0x4ade80);
+    this.px(g, 595, 4, 0x4ade80);
+    this.px(g, 4, 43, 0x4ade80);
+    this.px(g, 595, 43, 0x4ade80);
 
-    g.generateTexture('mission_board', 200, 24);
+    g.generateTexture('mission_board', 600, 48);
     g.destroy();
   }
 

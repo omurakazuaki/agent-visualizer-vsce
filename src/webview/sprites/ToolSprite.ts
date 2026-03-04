@@ -26,11 +26,11 @@ export class ToolSprite extends Phaser.GameObjects.Container {
     scene.add.existing(this);
     this.toolType = toolType;
 
-    this.sprite = scene.add.sprite(0, 0, TEXTURE_MAP[toolType]).setScale(2);
+    this.sprite = scene.add.sprite(0, 0, TEXTURE_MAP[toolType]).setScale(4);
     this.add(this.sprite);
 
-    this.label = scene.add.text(0, 20, LABEL_MAP[toolType], {
-      fontSize: '7px',
+    this.label = scene.add.text(0, 40, LABEL_MAP[toolType], {
+      fontSize: '14px',
       fontFamily: 'monospace',
       color: '#7a8a9a',
       align: 'center',
@@ -43,14 +43,14 @@ export class ToolSprite extends Phaser.GameObjects.Container {
     this.sprite.setTint(0x4ade80);
     this.highlightTween = this.scene.tweens.add({
       targets: this.sprite,
-      scaleX: 2.3,
-      scaleY: 2.3,
+      scaleX: 4.6,
+      scaleY: 4.6,
       duration: 200,
       yoyo: true,
       repeat: 1,
       onComplete: () => {
         this.sprite.clearTint();
-        this.sprite.setScale(2);
+        this.sprite.setScale(4);
         this.highlightTween = null;
       },
     });

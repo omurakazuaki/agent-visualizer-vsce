@@ -10,8 +10,8 @@ const vscode = acquireVsCodeApi();
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game-container',
-  width: 320,
-  height: 240,
+  width: 640,
+  height: 480,
   pixelArt: true,
   backgroundColor: '#0a0a1a',
   scale: {

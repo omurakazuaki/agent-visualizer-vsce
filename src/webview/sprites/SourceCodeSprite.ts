@@ -11,15 +11,15 @@ export class SourceCodeSprite extends Phaser.GameObjects.Container {
     super(scene, x, y);
     scene.add.existing(this);
 
-    this.sprite = scene.add.sprite(0, 0, 'source_code').setScale(2);
+    this.sprite = scene.add.sprite(0, 0, 'source_code').setScale(4);
     this.add(this.sprite);
 
     const displayName = fileName
       ? fileName.split('/').pop()?.slice(0, 16) ?? 'file'
       : 'file';
 
-    this.label = scene.add.text(0, -20, displayName, {
-      fontSize: '8px',
+    this.label = scene.add.text(0, -40, displayName, {
+      fontSize: '16px',
       fontFamily: 'monospace',
       color: '#a0c4ff',
       align: 'center',

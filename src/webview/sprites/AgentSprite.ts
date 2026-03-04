@@ -14,7 +14,7 @@ export class AgentSprite extends Phaser.GameObjects.Sprite {
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y, 'agent_idle');
     scene.add.existing(this);
-    this.setScale(2);
+    this.setScale(4);
     this.homeX = x;
     this.homeY = y;
 
@@ -31,7 +31,7 @@ export class AgentSprite extends Phaser.GameObjects.Sprite {
         if (this.currentState === 'idle') {
           this.scene.tweens.add({
             targets: this,
-            y: this.y - 2,
+            y: this.y - 4,
             duration: 400,
             yoyo: true,
             ease: 'Sine.easeInOut',
@@ -82,7 +82,7 @@ export class AgentSprite extends Phaser.GameObjects.Sprite {
     // Bobbing action animation
     this.scene.tweens.add({
       targets: this,
-      y: this.y - 1,
+      y: this.y - 2,
       duration: 200,
       yoyo: true,
       repeat: 2,
@@ -97,7 +97,7 @@ export class AgentSprite extends Phaser.GameObjects.Sprite {
     // Jump celebration
     this.scene.tweens.add({
       targets: this,
-      y: this.y - 10,
+      y: this.y - 20,
       duration: 300,
       yoyo: true,
       ease: 'Back.easeOut',
@@ -117,7 +117,7 @@ export class AgentSprite extends Phaser.GameObjects.Sprite {
     const origX = this.x;
     this.scene.tweens.add({
       targets: this,
-      x: origX - 3,
+      x: origX - 6,
       duration: 50,
       yoyo: true,
       repeat: 5,

@@ -12,23 +12,23 @@ export class MissionBoard extends Phaser.GameObjects.Container {
     super(scene, x, y);
     scene.add.existing(this);
 
-    this.bg = scene.add.sprite(0, 0, 'mission_board').setScale(1.5, 1.2);
+    this.bg = scene.add.sprite(0, 0, 'mission_board').setScale(1);
     this.add(this.bg);
     this.bg.setAlpha(0.9);
 
-    this.titleText = scene.add.text(-140, -8, 'MISSION', {
-      fontSize: '8px',
+    this.titleText = scene.add.text(-280, -16, 'MISSION', {
+      fontSize: '16px',
       fontFamily: 'monospace',
       color: '#4ade80',
       fontStyle: 'bold',
     });
     this.add(this.titleText);
 
-    this.missionText = scene.add.text(-100, -8, '', {
-      fontSize: '8px',
+    this.missionText = scene.add.text(-200, -16, '', {
+      fontSize: '16px',
       fontFamily: 'monospace',
       color: '#e0e0e0',
-      wordWrap: { width: 240 },
+      wordWrap: { width: 480 },
     });
     this.add(this.missionText);
   }

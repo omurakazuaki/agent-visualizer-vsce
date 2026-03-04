@@ -13,11 +13,11 @@ export class McpSprite extends Phaser.GameObjects.Container {
     super(scene, x, y);
     scene.add.existing(this);
 
-    this.sprite = scene.add.sprite(0, 0, 'mcp_antenna').setScale(2);
+    this.sprite = scene.add.sprite(0, 0, 'mcp_antenna').setScale(4);
     this.add(this.sprite);
 
-    this.label = scene.add.text(0, 22, 'MCP', {
-      fontSize: '7px',
+    this.label = scene.add.text(0, 44, 'MCP', {
+      fontSize: '14px',
       fontFamily: 'monospace',
       color: '#7a8a9a',
       align: 'center',
@@ -63,12 +63,12 @@ export class McpSprite extends Phaser.GameObjects.Container {
   }
 
   private drawSignalRing(index: number): void {
-    const radius = 8 + index * 6;
+    const radius = 16 + index * 12;
     const alpha = 1 - index * 0.15;
 
     const circle = this.scene.add.graphics();
     circle.lineStyle(1, 0x4ade80, alpha);
-    circle.strokeCircle(0, -20, radius);
+    circle.strokeCircle(0, -40, radius);
     this.add(circle);
 
     this.scene.tweens.add({

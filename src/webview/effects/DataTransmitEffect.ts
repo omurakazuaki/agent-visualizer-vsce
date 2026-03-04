@@ -27,8 +27,8 @@ export class DataTransmitEffect {
   private createRipple(x: number, y: number): void {
     const ring = this.scene.add.graphics();
     const color = 0x4a9eff;
-    let radius = 4;
-    const maxRadius = 30;
+    let radius = 8;
+    const maxRadius = 60;
 
     const timer = this.scene.time.addEvent({
       delay: 30,
@@ -37,7 +37,7 @@ export class DataTransmitEffect {
         ring.clear();
         ring.lineStyle(1, color, 1 - radius / maxRadius);
         ring.strokeCircle(x, y, radius);
-        radius += 2;
+        radius += 4;
       },
     });
 
@@ -50,7 +50,7 @@ export class DataTransmitEffect {
     const colors = [0x4a9eff, 0x4ade80, 0x87ceeb];
     const color = colors[Math.floor(Math.random() * colors.length)];
     const angle = Math.random() * Math.PI * 2;
-    const dist = 5 + Math.random() * 10;
+    const dist = 10 + Math.random() * 20;
 
     const particle = this.scene.add.sprite(
       x + Math.cos(angle) * dist,
@@ -60,7 +60,7 @@ export class DataTransmitEffect {
 
     this.scene.tweens.add({
       targets: particle,
-      y: particle.y - 15 - Math.random() * 10,
+      y: particle.y - 30 - Math.random() * 20,
       alpha: 0,
       scale: 0.5,
       duration: 500 + Math.random() * 300,

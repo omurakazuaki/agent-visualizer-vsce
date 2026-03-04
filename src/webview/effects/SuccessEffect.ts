@@ -10,18 +10,18 @@ export class SuccessEffect {
 
   play(x: number, y: number): void {
     // Checkmark text
-    const check = this.scene.add.text(x, y - 20, 'SUCCESS', {
-      fontSize: '10px',
+    const check = this.scene.add.text(x, y - 40, 'SUCCESS', {
+      fontSize: '20px',
       fontFamily: 'monospace',
       color: '#4ade80',
       fontStyle: 'bold',
       stroke: '#000000',
-      strokeThickness: 2,
+      strokeThickness: 3,
     }).setOrigin(0.5);
 
     this.scene.tweens.add({
       targets: check,
-      y: y - 40,
+      y: y - 80,
       alpha: 0,
       duration: 1200,
       ease: 'Sine.easeOut',
@@ -37,8 +37,8 @@ export class SuccessEffect {
 
       this.scene.tweens.add({
         targets: particle,
-        x: x + Math.cos(angle) * 20,
-        y: y + Math.sin(angle) * 20,
+        x: x + Math.cos(angle) * 40,
+        y: y + Math.sin(angle) * 40,
         alpha: 0,
         scale: 0,
         duration: 600,
